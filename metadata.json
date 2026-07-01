@@ -1,0 +1,247 @@
+{
+  "name": "Iridescent Membrane",
+  "slug": "iridescent-membrane",
+  "version": 1,
+  "description": "The whole background is a thin soap-bubble film \u2014 a translucent holographic membrane rendered with physically-based thin-film interference. Slow domain-warped flow drives the film thickness, so restrained pastel rainbows drift across the surface. The pointer presses on the membrane: the film stretches under the cursor and sends out concentric tension waves \u2014 single-wavefront ripples that perturb the thickness and shift the colour as they expand. Elegant, futuristic, premium.",
+  "dependencies": [],
+  "authorName": "@ybouane",
+  "authorUrl": "https://x.com/ybouane",
+  "tags": [
+    "iridescent",
+    "thin-film",
+    "soap-bubble",
+    "holographic",
+    "membrane",
+    "interference",
+    "ripple",
+    "shader",
+    "pointer",
+    "premium"
+  ],
+  "category": "Premium",
+  "featured": true,
+  "dateCreated": 1781913600000,
+  "poster": "/images/heroes/iridescent-membrane.png",
+  "install": {
+    "package": "@crazygl/hero-iridescent-membrane"
+  },
+  "config": {
+    "managedWidth": true,
+    "innerWidth": 1180,
+    "managedHeight": true,
+    "defaultHeight": 760,
+    "styleInheritance": "none",
+    "usesCanvas": true,
+    "usesWebGL": true,
+    "usesThree": false,
+    "pointerTracking": true,
+    "resizeTracking": true,
+    "scrollTracking": false,
+    "supportsImages": false,
+    "supportsTransparency": true,
+    "interactive": true,
+    "supportsFontCustomization": true,
+    "interactivityModes": [
+      "pointer",
+      "none"
+    ],
+    "interactivity": "pointer"
+  },
+  "customizer": {
+    "sections": [
+      {
+        "label": "Content",
+        "fields": [
+          {
+            "id": "contentType",
+            "label": "Content type",
+            "type": "select",
+            "default": "heading",
+            "options": [
+              {
+                "label": "Heading",
+                "value": "heading"
+              },
+              {
+                "label": "Two Columns",
+                "value": "two-columns"
+              },
+              {
+                "label": "Custom",
+                "value": "custom"
+              }
+            ]
+          },
+          {
+            "id": "heading",
+            "label": "Heading",
+            "type": "text",
+            "default": "A surface of light.",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "subheading",
+            "label": "Subheading",
+            "type": "textarea",
+            "default": "A thin holographic film that ripples to your touch.",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "media",
+            "label": "Media",
+            "type": "media",
+            "default": "",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "column1",
+            "label": "Column 1",
+            "type": "node",
+            "default": "<h2>A surface of light.</h2><p>A thin holographic film that ripples to your touch.</p>",
+            "showWhen": {
+              "contentType": "two-columns"
+            }
+          },
+          {
+            "id": "column2",
+            "label": "Column 2",
+            "type": "node",
+            "default": "<p>Physically-based thin-film interference paints restrained pastel rainbows across the membrane. The pointer sends out tension waves.</p>",
+            "showWhen": {
+              "contentType": "two-columns"
+            }
+          },
+          {
+            "id": "content",
+            "label": "Custom content",
+            "type": "node",
+            "default": "<h1>A surface of light.</h1>",
+            "showWhen": {
+              "contentType": "custom"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Membrane",
+        "fields": [
+          {
+            "id": "filmThickness",
+            "label": "Film thickness",
+            "type": "slider",
+            "default": 1.2,
+            "min": 0.3,
+            "max": 3,
+            "step": 0.01,
+            "description": "Average optical thickness of the soap film. Thicker film cycles through more interference orders, so more colour bands appear. Below 0.5 reads as a near-clear film; above 2.5 becomes busy. Sweet spot 1.0\u20131.5."
+          },
+          {
+            "id": "iridescence",
+            "label": "Iridescence",
+            "type": "slider",
+            "default": 2,
+            "min": 0,
+            "max": 2,
+            "step": 0.01,
+            "description": "Colour saturation / restraint of the interference. 0 is a near-monochrome smoky film; 1 is the soft pastel holographic default; above 1.4 the rainbows get vivid. Keep around 0.8\u20131.1 for the premium pastel look."
+          },
+          {
+            "id": "baseTint",
+            "label": "Base tint",
+            "type": "color",
+            "default": "#0c0e16",
+            "description": "Deep backing colour the translucent film sits over. A near-black blue keeps the iridescence reading as light on a dark surface."
+          },
+          {
+            "id": "flowSpeed",
+            "label": "Flow speed",
+            "type": "slider",
+            "default": 0.09,
+            "min": 0,
+            "max": 2,
+            "step": 0.01,
+            "description": "How fast the domain-warped thickness field drifts. 0 freezes the membrane into a static frame; 0.35 is a slow, calm breathing flow. Above 1 it churns."
+          },
+          {
+            "id": "scale",
+            "label": "Pattern scale",
+            "type": "slider",
+            "default": 2.8,
+            "min": 0.3,
+            "max": 3,
+            "step": 0.01,
+            "description": "Spatial frequency of the thickness field. Lower = large soft continents of colour; higher = fine marbled veins. 1.0 balances both."
+          }
+        ]
+      },
+      {
+        "label": "Ripple",
+        "fields": [
+          {
+            "id": "rippleStrength",
+            "label": "Ripple strength",
+            "type": "slider",
+            "default": 1,
+            "min": 0,
+            "max": 2,
+            "step": 0.01,
+            "description": "How hard the pointer presses on the membrane. Drives both the surface stretch around the cursor and the height of the expanding tension waves. 0 disables the pointer response."
+          },
+          {
+            "id": "rippleSpeed",
+            "label": "Ripple speed",
+            "type": "slider",
+            "default": 0.62,
+            "min": 0.2,
+            "max": 3,
+            "step": 0.01,
+            "description": "How fast each tension wave expands outward from the cursor. 1 is a natural surface-tension speed; higher snaps the rings out faster."
+          },
+          {
+            "id": "rippleWidth",
+            "label": "Ripple width",
+            "type": "slider",
+            "default": 0.1,
+            "min": 0.02,
+            "max": 0.3,
+            "step": 0.005,
+            "description": "Thickness of each single-wavefront ring (Gaussian sigma in fragUV). Thin reads as a crisp shockwave; wide reads as a soft swell. 0.08\u20130.14 is the sweet spot."
+          }
+        ]
+      },
+      {
+        "label": "Readability",
+        "fields": [
+          {
+            "id": "textShade",
+            "label": "Heading shade",
+            "type": "slider",
+            "default": 0.35,
+            "min": 0,
+            "max": 1,
+            "step": 0.01,
+            "description": "Strength of the soft dark vignette painted behind the heading so the copy stays legible over the bright film. 0 removes it; 0.35 is a subtle anchor; 1 is a strong spotlight."
+          }
+        ]
+      },
+      {
+        "label": "Backdrop",
+        "fields": [
+          {
+            "id": "transparent",
+            "label": "Transparent background",
+            "type": "toggle",
+            "default": false,
+            "description": "Drop the opaque backing so the membrane composites over whatever sits behind the hero on your page."
+          }
+        ]
+      }
+    ]
+  }
+}
